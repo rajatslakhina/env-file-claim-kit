@@ -80,11 +80,11 @@ if __name__ == "__main__":
     architecture("Screenshots/architecture.svg")
     gates("Screenshots/quality-gates.svg", [
         ("swift build --build-tests", "0 warnings, 0 errors (Swift 6.4.2)"),
-        ("swift test --no-parallel", "34 tests in 10 suites, 0 failures"),
-        ("llvm-cov report (library)", "100.00% lines (1544), 100.00% functions (371)"),
+        ("swift test --no-parallel", "36 tests in 11 suites, 0 failures"),
+        ("llvm-cov report (library)", "100.00% lines (1546), 100.00% functions (371)"),
         ("swiftlint lint --strict", "0 violations (SwiftLint 0.63.2)"),
         ("parity with Docker", "58 + 12 cases x 3 readers, 13 format: raw cases"),
         ("blind set 5 (held back, final tree)", "1 of 30 correct flagged, 8 of 10 caught, 0 of 10 neighbours"),
         ("cross-kit (16 sibling kits)", "0 of 1243 sibling answers flagged; siblings flag 0 of this kit's"),
-        ("Linux (swift:6.0 container)", "0 diagnostics, 34 tests pass, demo byte-identical"),
+        ("Linux (swift:6.0 container)", "0 diagnostics, 36 tests pass, demo byte-identical"),
     ])

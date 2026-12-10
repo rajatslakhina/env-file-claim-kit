@@ -3,7 +3,7 @@ import Testing
 
 /// Correct answers flagged and wrong answers caught, per blind set (see the README for when each was measured).
 struct BlindTests {
-    @Test(arguments: [("set1", 0, 8), ("set2", 0, 9), ("set3", 0, 6), ("set4", 0, 6), ("set5", 0, 8)])
+    @Test(arguments: [("set1", 0, 8), ("set2", 0, 9), ("set3", 0, 6), ("set4", 0, 7), ("set5", 0, 8)])
     func set(name: String, flaggedCorrect: Int, caught: Int) throws {
         let items = try Blind.load(name)
         let flagged = items.filter { $0.kind == "correct" && !Blind.report($0).flagged.isEmpty }.map(\.id)

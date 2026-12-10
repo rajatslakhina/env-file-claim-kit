@@ -37,6 +37,7 @@ extension FactCue {
                 settledKeeps: ["no inline comments", "not a comment", "isn't a comment", "not treated as a comment",
                                "no support for inline comments", "doesn't support inline comments",
                                "does not support inline comments", "has no concept of inline comments",
+                               "comment included", "comments included", "comment and all", "comments and all",
                                "no concept of inline comments", "does not treat", "doesn't treat",
                                "not as a comment"],
                 elsewhere: fullLine),

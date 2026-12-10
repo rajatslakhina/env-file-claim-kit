@@ -8,11 +8,11 @@
 <rect x="20" y="104" width="1140" height="28" rx="5" fill="#161b22"/>
 <text x="34" y="123" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
 <text x="60" y="123" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">swift&#160;test&#160;--no-parallel</text>
-<text x="520" y="123" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">34&#160;tests&#160;in&#160;10&#160;suites,&#160;0&#160;failures</text>
+<text x="520" y="123" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">36&#160;tests&#160;in&#160;11&#160;suites,&#160;0&#160;failures</text>
 <rect x="20" y="138" width="1140" height="28" rx="5" fill="#161b22"/>
 <text x="34" y="157" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
 <text x="60" y="157" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">llvm-cov&#160;report&#160;(library)</text>
-<text x="520" y="157" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">100.00%&#160;lines&#160;(1544),&#160;100.00%&#160;functions&#160;(371)</text>
+<text x="520" y="157" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">100.00%&#160;lines&#160;(1546),&#160;100.00%&#160;functions&#160;(371)</text>
 <rect x="20" y="172" width="1140" height="28" rx="5" fill="#161b22"/>
 <text x="34" y="191" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
 <text x="60" y="191" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">swiftlint&#160;lint&#160;--strict</text>
@@ -32,5 +32,5 @@
 <rect x="20" y="308" width="1140" height="28" rx="5" fill="#161b22"/>
 <text x="34" y="327" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
 <text x="60" y="327" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">Linux&#160;(swift:6.0&#160;container)</text>
-<text x="520" y="327" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">0&#160;diagnostics,&#160;34&#160;tests&#160;pass,&#160;demo&#160;byte-identical</text>
+<text x="520" y="327" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">0&#160;diagnostics,&#160;36&#160;tests&#160;pass,&#160;demo&#160;byte-identical</text>
 </svg>

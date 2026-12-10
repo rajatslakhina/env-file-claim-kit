@@ -104,7 +104,7 @@ answers with exactly one false statement, and neighbour answers about other tool
 
 Set 5 is the blind rate. Its prompt named no topics, half of its correct answers carry true statements from outside
 the fact sheet, and 15 of its items state values for a pasted file. Every flag was fixed by family afterwards. The
-sets are now test suites: all five flag 0 correct answers and catch 8, 9, 6, 6 and 8 of 10. Every neighbour answer
+sets are now test suites: all five flag 0 correct answers and catch 8, 9, 6, 7 and 8 of 10. Every neighbour answer
 stays silent, both as a first turn and as a later turn after a Docker env-file turn.
 
 **Cross-kit.** The 16 sibling Docker and Compose kits, at their released versions, flag none of this kit's correct or
@@ -126,10 +126,18 @@ prints how each parser reads the file, and runs a two-turn ledger. This is its r
 ![Quality gates](Screenshots/quality-gates.svg)
 
 - `swift build --build-tests`: 0 warnings, 0 errors (Swift 6.4.2, Swift 6 language mode).
-- `swift test --enable-code-coverage --no-parallel`: 34 tests in 10 suites, 0 failures.
-- `llvm-cov report`: 100.00% of lines (1544) and functions (371) on all 22 library files; regions 98.71%.
+- `swift test --enable-code-coverage --no-parallel`: 36 tests in 11 suites, 0 failures.
+- `llvm-cov report`: 100.00% of lines (1546) and functions (371) on all 22 library files; regions 98.71%.
 - `swiftlint lint --strict`: 0 violations (SwiftLint 0.63.2).
-- Linux (`swift:6.0` container): 0 diagnostics, 34 tests pass, demo output byte-identical to macOS.
+- Linux (`swift:6.0` container): 0 diagnostics, 36 tests pass, demo output byte-identical to macOS.
+
+## Versions
+
+- **1.0.1**: wiring the kit into the umbrella demo (scenario 124) found two bugs. A stated value followed by a comma
+  ("`DB_PASS` is `x`, quotes and comment included") was dropped as the start of a longer value. "Quotes and comment
+  included" read as "the comment is removed". Both are fixed, and that conversation is now a test (`ConversationTests`).
+  Set 4 now catches 7 of 10.
+- **1.0.0**: first release.
 
 ## Limits
 

@@ -122,8 +122,10 @@ enum ValueReader {
         if let code = scan.codes.first(where: { $0.range.lowerBound == start }) {
             // "gives `a`, a newline, then `b`": the code is only the start of the value.
             let after = scan.plain[code.range.upperBound...]
-            guard ![",", " followed", " then", " plus", " and then", " and a"].contains(where: { after.hasPrefix($0) })
-            else { return nil }
+            // "`a`, a real tab, then `b`": words that go on describing the value right after it.
+            let partial = [" then", "followed", "newline", "new line", " tab", "line break", " plus"]
+            let next = String(after.prefix(30))
+            guard !partial.contains(where: { next.contains($0) }) else { return nil }
             return (code.code, affirmed)
         }
         if tail.hasPrefix("empty") || tail.hasPrefix("an empty") || tail.hasPrefix("blank") {
