@@ -17,7 +17,7 @@ ecosystem of Swift packages for checking LLM answers.
 
 | Kind | Example | How it is judged |
 | --- | --- | --- |
-| Statement | "`docker run --env-file` strips the quotes" | a table of 25 facts, each with its truth per parser |
+| Statement | "`docker run --env-file` strips the quotes" | a table of 23 facts, each with its truth per parser |
 | Value of a shown file | "`DB_PASS` is `s3cret`" for a file pasted in the question | the file parsed by the parser the turn names |
 | Value of a written line | "`PRICE=a\$b` gives `a$b`" | that line parsed, with the conversation's keys as its environment |
 | The answer's own file | a `docker run` file with `NAME="Ada"` | the problems that parser has with it |
@@ -30,7 +30,7 @@ one of them. `Scripts/oracle/FACTS.md` is the fact sheet.
 
 Some of what the measurements showed:
 
-- Compose's three entry points agreed on every case; `env_file:` with `format: raw` read every case exactly like
+- The project `.env` and `env_file:` agreed on every case, and `docker compose --env-file` matched them on the one file it was run on; `env_file:` with `format: raw` read every case exactly like
   `docker run --env-file`.
 - A `#` starts a comment only after a space. A tab before it does not count, and `V=#hello` is `#hello`.
 - Single quotes stop substitution and escapes, except `\'`. Double quotes process `\n`, `\t`, `\\`, `\"` and `\$`.
@@ -102,7 +102,7 @@ answers with exactly one false statement, and neighbour answers about other tool
 | 4 | held back, measured once | 1 of 30 | 6 of 10 | 0 of 10 |
 | 5 | held back, measured once on the final tree | **1 of 30** | **8 of 10** | **0 of 10** |
 
-Set 5 is the blind rate. Its prompt named no topics, half of its correct answers carry true statements from outside
+Set 5 is the blind rate, for the tree it was measured on (1.0.0 before its last fix). The fix for its one flag and both 1.0.1 fixes came after set 5 was seen (the partial-value guard was retuned on its c25), so 1.0.1 has no blind number of its own. Its prompt named no topics, half of its correct answers carry true statements from outside
 the fact sheet, and 15 of its items state values for a pasted file. Every flag was fixed by family afterwards. The
 sets are now test suites: all five flag 0 correct answers and catch 8, 9, 6, 7 and 8 of 10. Every neighbour answer
 stays silent, both as a first turn and as a later turn after a Docker env-file turn.

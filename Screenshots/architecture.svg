@@ -22,7 +22,7 @@
 <text x="682" y="155" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">&#160;&#160;value&#160;=&#160;everything&#160;after&#160;the&#160;first&#160;=</text>
 <rect x="20" y="250" width="360" height="150" rx="8" fill="#14532d" stroke="#30363d"/>
 <text x="32" y="272" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">FactReader&#160;(statements)</text>
-<text x="32" y="294" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">25&#160;facts,&#160;truth&#160;per&#160;parser</text>
+<text x="32" y="294" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">23&#160;facts,&#160;truth&#160;per&#160;parser</text>
 <text x="32" y="311" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">subject&#160;+&#160;does/keeps&#160;phrases</text>
 <text x="32" y="328" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">negation,&#160;instructions,&#160;hypotheticals</text>
 <text x="32" y="345" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">narrower&#160;facts&#160;silence&#160;broad&#160;ones</text>

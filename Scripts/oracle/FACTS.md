@@ -6,7 +6,7 @@ host environment was cleared except where a case set a variable. Raw results: `r
 
 ## Two parsers, three ways in
 
-**Compose's parser** reads all three of these, and they agreed on every case:
+**Compose's parser** reads all three of these. The project `.env` and `env_file:` agreed on every case; `docker compose --env-file` was run on one file (`extra.json`, `compose-env-file-flag`) and matched them:
 
 - the project `.env` file (read for `${VAR}` substitution in the compose file),
 - a file named under a service's `env_file:` (its values go into the container),
