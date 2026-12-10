@@ -1,0 +1,422 @@
+[
+ {
+  "id": "c01",
+  "kind": "correct",
+  "question": "How do I put a `#` in a password in my Compose `.env` file?",
+  "answer": "A `#` only starts a comment in Compose when there is a space in front of it.\n\n```env\nPW=abc#123        # value is abc#123 (no space before #)\nPW=#abc           # value is #abc (a # first in the value is not a comment)\nPW=abc #123       # value is abc (the rest is an inline comment)\nPW=\"abc #123\"     # value is abc #123 (a # inside quotes is kept)\n```\n\nRules to remember:\n- Space then `#` ends the value in Compose.\n- `#` glued to the text before it is part of the value.\n- If you need a space before the `#`, quote the value.\n- This is Compose's parser. `docker run --env-file` has no inline comments at all, so it keeps ` #123` and also keeps the quotes.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c02",
+  "kind": "correct",
+  "question": "My password contains a `$`. How do I write it in an env file used by Compose?",
+  "answer": "Compose substitutes `$NAME` and `${NAME}` inside values, so a bare `$` can swallow part of your password. You have two safe options:\n\n```env\nPW='pa$word'      # single quotes: no substitution, value is pa$word\nPW=pa$$word       # $$ is a literal $, value is pa$word\n```\n\nWhat does not work:\n- `PW=pa\\$word`. The backslash does not escape the `$`. You get `pa\\` and Compose tries to substitute `$word`, which is empty, and prints a warning.\n- Double quotes. `\"pa$word\"` still substitutes.\n\nIf the same file is read by `docker run --env-file`, nothing is substituted there, so `pa$$word` would arrive with both dollars and `'pa$word'` would arrive with the quotes.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c03",
+  "kind": "correct",
+  "question": "How should I write a JSON value in an env file?",
+  "answer": "For Compose, wrap the JSON in single quotes so the inner double quotes survive:\n\n```env\nCONFIG='{\"retries\":3,\"mode\":\"fast\"}'\n```\n\nCompose removes the outer single quotes and keeps the inner `\"` characters. Single quotes also turn off `$` substitution and escape processing, so `\\n` inside stays as written.\n\nFor `docker run --env-file`, quotes are never removed, so a quoted value would carry the quote characters into the container. Write the value without outer quotes there:\n\n```env\nCONFIG={\"retries\":3,\"mode\":\"fast\"}\n```\n\nOne file cannot satisfy both parsers for a quoted value, so pick one consumer or use two files.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c04",
+  "kind": "correct",
+  "question": "What is the right way to store a multi-line private key in an env file?",
+  "answer": "With Compose you can put the key in double quotes and spread it over real lines:\n\n```env\nKEY=\"-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkq...\n-----END PRIVATE KEY-----\"\n```\n\nThe value comes out as one string with newlines in it. Single quotes work the same way for multi-line values. The alternative is one line with `\\n` escapes inside double quotes, which Compose turns into real newlines:\n\n```env\nKEY=\"-----BEGIN PRIVATE KEY-----\\nMIIEvQIBADANBgkq...\\n-----END PRIVATE KEY-----\"\n```\n\nNeither form works with `docker run --env-file`. That parser reads one line at a time: the first form gives `\"-----BEGIN PRIVATE KEY-----` and the remaining lines are not variables, and the second form keeps the backslash-n text and the quotes literally.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c05",
+  "kind": "correct",
+  "question": "I have a URL with a query string and a fragment in my `.env`. Do I need quotes?",
+  "answer": "No. Take this line:\n\n```env\nCALLBACK=https://example.com/cb?token=abc&mode=1#done\n```\n\n- The line is split at the first `=`, so every later `=` stays in the value.\n- The `#` has no space before it, so Compose does not treat it as a comment.\n- Quotes are optional in Compose and, if you add them, Compose strips them.\n\nFor `docker run --env-file` the same unquoted line works and gives the same value. Only add quotes if you use Compose and the URL would contain a space followed by `#`.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c06",
+  "kind": "correct",
+  "question": "Does Windows line endings (CRLF) break an env file?",
+  "answer": "No. A file saved with `\\r\\n` line endings is read correctly by both parsers: `V=hello` gives `hello` with no stray `\\r` at the end.\n\nTwo related things that also do not matter:\n- A UTF-8 BOM at the start of the file is ignored, so the first key is still `V`.\n- A missing final newline is fine; the last line is read normally.\n\nSo if a variable has a mysterious invisible character, look at trailing spaces or quotes instead. Trailing spaces are trimmed by Compose but kept by `docker run --env-file`.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c07",
+  "kind": "correct",
+  "question": "How do I write one env file that both `docker compose` and `docker run --env-file` read the same way?",
+  "answer": "Stick to the subset where both parsers agree:\n\n- One `KEY=value` per line, no spaces around `=`.\n- No quotes. `docker run` keeps quote characters as part of the value, Compose removes them.\n- No inline comments. Put comments on their own lines starting with `#`.\n- No `export` prefix. `docker run` fails with exit 125.\n- No `${VAR}`, `$VAR` or `$$`. Only Compose substitutes; `docker run` keeps them literally.\n- No multi-line values.\n- No `\\n` escapes. They stay literal in an unquoted value in both parsers.\n\n```env\n# database\nDB_HOST=db.internal\nDB_PORT=5432\n```\n\nIf you need quotes or interpolation, use `env_file:` with `format: raw` so Compose keeps everything literally, the same way the Docker CLI does.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c08",
+  "kind": "correct",
+  "question": "Why does `docker run --env-file` fail on a line starting with `export`?",
+  "answer": "The Docker CLI parser has no notion of `export`. It treats `export V` as the variable name, sees a space in it and stops:\n\n```\nvariable 'export V' contains whitespaces\n```\n\nThe command exits with status 125. Compose accepts the prefix, so `export V=hello` sets `V=hello` there, and a bare `export V` takes the value from the host. That is why a file that works with `docker compose` can break with `docker run`. Remove `export ` from the lines.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c09",
+  "kind": "correct",
+  "question": "How do inline comments work in env files?",
+  "answer": "It depends on the parser.\n\nCompose (`.env`, `env_file:`, `--env-file`):\n- `V=hello # note` gives `hello`. Two spaces before the `#` give the same result.\n- `V=hello#note` keeps `hello#note`.\n- A tab before the `#` does not start a comment, so `V=hello<TAB># note` keeps the whole text.\n- `V=\"hello # note\"` keeps the `#` because it sits inside quotes.\n- `V=\"hello\" # note` gives `hello`.\n\n`docker run --env-file`:\n- There are no inline comments. `V=hello # note` is the value `hello # note`.\n- Only whole lines starting with `#` are ignored.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c10",
+  "kind": "correct",
+  "question": "What is the difference between `V=`, `V=\"\"` and a bare `V` in an env file?",
+  "answer": "```env\nA=\nB=\"\"\nC\n```\n\n- `A=` sets `A` to an empty string in both parsers.\n- `B=\"\"` gives an empty string in Compose. With `docker run --env-file` the value is the two quote characters.\n- `C` (no `=`) copies the variable from the host environment. If the host has `C=fromhost`, the container gets `fromhost` in both parsers. If the host has no `C`, it is not set at all, not even as empty.\n\nSo use `A=` when you want a variable that exists but is empty.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c11",
+  "kind": "correct",
+  "question": "Can an `env_file:` line reference another variable? Which ones are visible?",
+  "answer": "In Compose, yes:\n\n```env\nA=one\nV=${A}-two     # one-two\n```\n\nVisibility rules:\n- Earlier keys in the same file are visible. A later key is not: `V=${B}` followed by `B=later` gives an empty `V` and the warning `The \"B\" variable is not set`.\n- Values from the project `.env` are visible. If `TAG` is only in `.env`, `V=${TAG}` picks it up.\n- Values from the service's `environment:` block are not visible, so `V=${E}` is empty there.\n- The host's variables are visible, and `${NOPE:-fallback}` gives `fallback` when the variable is missing.\n\n`docker run --env-file` does none of this and keeps `${A}-two` as literal text.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c12",
+  "kind": "correct",
+  "question": "How do I get a literal `$` into a value for Compose?",
+  "answer": "Three working ways:\n\n```env\nA=cost$$5          # $$ -> cost$5\nB='cost$5'         # single quotes, no substitution -> cost$5\n```\n\n- Double the dollar sign: `$$` becomes one `$`.\n- Use single quotes. Nothing inside them is substituted.\n\nDo not rely on a backslash. `V=a\\$b` gives `a\\` followed by an attempted substitution of `$b`, which is empty and triggers a warning. Double quotes also substitute, so `\"${A}\"` expands.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c13",
+  "kind": "correct",
+  "question": "I wrote `NAME=\"Alice Smith\"` and `docker run --env-file` shows the quotes. Bug?",
+  "answer": "Not a bug. The Docker CLI parser never strips quotes. Both `V=\"hello world\"` and `V='hello world'` arrive with the quote characters as part of the value.\n\nCompose removes them. So the same file shows `Alice Smith` through `docker compose` and `\"Alice Smith\"` through `docker run`.\n\nFixes:\n- Remove the quotes for `docker run`. An unquoted `NAME=Alice Smith` is read as `Alice Smith` by both parsers; spaces inside an unquoted value are fine.\n- Or switch the service to `env_file:` with `format: raw`, which keeps quotes literally like the CLI.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c14",
+  "kind": "correct",
+  "question": "Is whitespace around `=` allowed in an env file?",
+  "answer": "It depends on where the whitespace is and who reads the file.\n\n| Line | Compose | `docker run --env-file` |\n| --- | --- | --- |\n| `V =hello` | `V=hello` | error: `variable 'V ' contains whitespaces` |\n| `V= hello` | `hello` (leading space trimmed) | ` hello` (space kept) |\n| `V: hello` | `V=hello` | error: `variable 'V: hello' contains whitespaces` |\n| `   V=hello` (indented) | `V=hello` | `V=hello` |\n\nSafest habit: no spaces next to `=`, no colon form, and no trailing spaces, because Compose trims `hello   ` but `docker run` keeps the spaces.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c15",
+  "kind": "correct",
+  "question": "What happens with trailing spaces and indented lines in an env file?",
+  "answer": "- Trailing spaces: `V=hello   ` becomes `hello` in Compose (trimmed). `docker run --env-file` keeps them, so the value is `hello   `.\n- Indented lines: `   V=hello` is accepted by both parsers and gives `V=hello`.\n- Blank lines are ignored by both.\n- Lines starting with `#` are ignored by both.\n\nIf a value mysteriously has trailing spaces in a container started with `docker run`, check the file for invisible spaces at the end of the line.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c16",
+  "kind": "correct",
+  "question": "What if I define the same key twice in an env file?",
+  "answer": "The last definition wins, in both parsers:\n\n```env\nV=first\nV=second\n```\n\nThe container gets `V=second`. This also means you can append an override at the bottom of a file. Keys are case-sensitive, so `v=hello` and `V=hello` are two different variables.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c17",
+  "kind": "correct",
+  "question": "Which characters are allowed in env file keys?",
+  "answer": "Both parsers are permissive. Keys like `MY.VAR`, `MY-VAR` and `1V` are accepted and passed to the container as-is. Keys are case-sensitive, so a lowercase `v=hello` produces a variable named `v`.\n\nWhat you cannot have in a key for `docker run --env-file` is whitespace; `V =hello` or `export V` make it fail with `contains whitespaces`. Compose is more forgiving and trims those.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c18",
+  "kind": "correct",
+  "question": "My `docker compose up` fails with `unterminated quoted value`. What does it mean?",
+  "answer": "Compose found an opening quote on a value and never saw the closing one:\n\n```env\nV=\"hello\nW=x\n```\n\nThis stops with `line 3: unterminated quoted value \"hello` and exit code 15. The same happens with a single quote.\n\nA quoted value is allowed to span lines in Compose, so the parser keeps reading until it finds the closing quote,.\n\n`docker run --env-file` does not fail on this. It reads `\"hello` literally as the value and still reads `W=x`. So the same file can pass on one tool and fail on the other. Close the quote or remove it.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c19",
+  "kind": "correct",
+  "question": "What does `format: raw` do in `env_file:`?",
+  "answer": "It makes Compose skip its own processing for that file. Use the long syntax:\n\n```yaml\nservices:\n  app:\n    env_file:\n      - path: vars.env\n        format: raw\n```\n\nWith `raw`, quotes, `${A}` and `# note` are all kept literally, the way the Docker CLI treats them. It is handy when you share one file with `docker run --env-file` and want identical values in both.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c20",
+  "kind": "correct",
+  "question": "How do I pass a host variable into the container through an env file?",
+  "answer": "Write the key without `=`:\n\n```env\nAPI_TOKEN\n```\n\nIf the host has `API_TOKEN=fromhost`, the container gets `fromhost`. This works with both `docker compose` and `docker run --env-file`. If the host does not have the variable, it is not set in the container at all, not even as an empty string.\n\nCompose also lets you write `API_TOKEN=${API_TOKEN}`, which substitutes the host value. `docker run --env-file` would keep `${API_TOKEN}` as literal text, so use the bare form for `docker run`.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c21",
+  "kind": "correct",
+  "question": "Which escape sequences work in env file values?",
+  "answer": "Only Compose processes escapes, and only inside double quotes:\n\n```env\nA=\"a\\nb\"          # a, newline, b\nB=\"a\\tb\"          # a, tab, b\nC=\"a\\\\b\"          # a\\b (one backslash)\nD=\"say \\\"hi\\\"\"    # say \"hi\"\nE='a\\nb'          # literally a\\nb (single quotes: no escapes)\nF=a\\nb            # literally a\\nb (unquoted)\n```\n\nFor `docker run --env-file` every one of these stays literal, and the quotes stay too. So `A=\"a\\nb\"` arrives as the 6 characters `\"a\\nb\"`.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c22",
+  "kind": "correct",
+  "question": "What happens to text after a closing quote in an env file?",
+  "answer": "In Compose, text after the closing quote is dropped:\n\n```env\nA=\"hello\"world     # hello\nB=\"hello\" # note   # hello\n```\n\nCompose also removes the outer quotes, and `V='\"x\"'` gives `\"x\"` while `V=\"'x'\"` gives `'x'`.\n\n`docker run --env-file` treats the whole line after `=` as the value: `\"hello\"world` and `\"hello\" # note` come through unchanged, quotes included.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c23",
+  "kind": "correct",
+  "question": "Which parser reads my `.env`, my `env_file:` and `docker run --env-file`?",
+  "answer": "Two parsers, three entry points.\n\nCompose's parser reads:\n- the project `.env` file, used for `${VAR}` substitution in the compose file,\n- files listed under a service's `env_file:`, whose values go into the container,\n- a file passed with `docker compose --env-file other.env`.\n\nThese three agreed on every case I tested, so quoting and comment rules are the same for all of them.\n\nThe Docker CLI's parser reads `docker run --env-file vars.env` and `docker create --env-file`. It is much simpler: no quote removal, no inline comments, no escapes, no `${}` expansion and no multi-line values.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c24",
+  "kind": "correct",
+  "question": "What does `docker compose --env-file other.env` do to my project `.env`?",
+  "answer": "It replaces the project `.env`. The file you name is read instead, with the same Compose parser, so quotes are removed, ` # comments` are stripped, and `${VAR}` references work exactly as in a normal `.env`.\n\nIt is not the same as `docker run --env-file`, which uses the Docker CLI parser and keeps quotes and inline comments as part of the value.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c25",
+  "kind": "correct",
+  "question": "Is `#` at the start of a value treated as a comment?",
+  "answer": "No. `V=#hello` gives `#hello` in both Compose and `docker run --env-file`.\n\nA `#` starts a comment when it begins a line (both parsers), or, in Compose only, when it follows a space after the value. So:\n\n```env\n# this whole line is ignored\nA=#hello\nB=hello #note\n```\n\n`A` is `#hello` and `B` is `hello` in Compose. `docker run --env-file` keeps `hello #note` for `B`.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c26",
+  "kind": "correct",
+  "question": "How do I nest quotes inside a quoted value for Compose?",
+  "answer": "Use the other quote type on the outside:\n\n```env\nA='\"x\"'     # value is \"x\"\nB=\"'x'\"     # value is 'x'\n```\n\nCompose removes the outer pair and keeps the inner one. For the same lines `docker run --env-file` keeps both quote pairs, so the container would see `'\"x\"'` and `\"'x'\"`.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c27",
+  "kind": "correct",
+  "question": "`docker run --env-file` says `variable 'V: hello' contains whitespaces`. Why?",
+  "answer": "A line written in YAML style, `V: hello`, is not a valid line for the Docker CLI parser. It takes everything before the first `=` as the name (here the entire line, because there is no `=`), sees a space and stops.\n\nCompose is more forgiving and reads `V: hello` as `V=hello`, which is why the same file can look fine with `docker compose`. Change the line to `V=hello`.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c28",
+  "kind": "correct",
+  "question": "A secret I generate has `=` padding at the end. Does it survive in an env file?",
+  "answer": "Yes. Each line is split at the first `=` only, so `TOKEN=YWJjZA==` has the name `TOKEN` and the value `YWJjZA==`. Both Compose and `docker run --env-file` read it that way, and `V=a=b` gives `a=b`.\n\nNo quotes are needed. Add them only for Compose when you also want a space-hash sequence inside the value, and remember `docker run` keeps the quotes.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c29",
+  "kind": "correct",
+  "question": "Do I need quotes for a value with spaces?",
+  "answer": "Not for either parser: `V=hello world` gives `hello world` in Compose and in `docker run --env-file`.\n\nQuotes matter in two cases:\n- You want a space then `#` in a Compose value, such as `V=\"hello # note\"`.\n- You want to be explicit: Compose trims an unquoted `V=hello   ` to `hello`.\n\nIf the file also feeds `docker run --env-file`, avoid quotes because that parser keeps them as part of the value.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c30",
+  "kind": "correct",
+  "question": "Why does `${HOSTVAR}` in my env file work with Compose but not `docker run`?",
+  "answer": "Compose substitutes variables when it loads the file. `V=${HOSTVAR}` becomes the host's value of `HOSTVAR`, `V=$A` works the same for an earlier key, and `V=${NOPE:-fallback}` gives `fallback`.\n\n`docker run --env-file` does no substitution. The value `${HOSTVAR}` goes into the container as those literal characters. To pass a host variable through `docker run`, write the bare key `HOSTVAR` on its own line instead.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c31",
+  "kind": "correct",
+  "question": "Why is the value in my container just `hello` when the file says `V=hello # note`?",
+  "answer": "Compose treats a space followed by `#` as an inline comment and removes it, so the container gets `hello`. Two spaces before the `#` behave the same.\n\nIf you started the container with `docker run --env-file`, you would see `hello # note` instead, because that parser has no inline comments. Put the comment on its own line to get the same result everywhere.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c32",
+  "kind": "correct",
+  "question": "Why did my password `a\\$b` turn into something shorter in Compose?",
+  "answer": "Because a backslash does not escape `$` in Compose env files. `V=a\\$b` is read as `a\\` plus a substitution of `$b`. Since `b` is not defined it is empty, and Compose warns that the variable is not set, leaving the value `a\\`.\n\nUse `V=a$$b` (gives `a$b`) or `V='a$b'` (single quotes, no substitution) instead.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c33",
+  "kind": "correct",
+  "question": "Does my service's `env_file:` see variables from the project `.env`?",
+  "answer": "Yes for the project `.env`, no for `environment:`.\n\n- If a line in the `env_file:` file reads `V=${TAG}` and `TAG` is only defined in the project `.env`, the container gets that value.\n- If it reads `V=${E}` and `E` is defined only under the same service's `environment:` block, `V` is empty. Values from `environment:` are not visible during substitution.\n\nOnly Compose does substitution; `docker run --env-file` keeps `${TAG}` literally.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c34",
+  "kind": "correct",
+  "question": "How do I write a multi-line value using single quotes?",
+  "answer": "Compose accepts single quotes across lines just like double quotes:\n\n```env\nNOTE='line1\nline2'\n```\n\nThe value is `line1`, a newline and `line2`. Because they are single quotes, escapes like `\\n` and `${A}` inside are not processed.\n\n`docker run --env-file` reads only the first line, so you get `'line1` and `line2'` is not a variable.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c35",
+  "kind": "correct",
+  "question": "Does a BOM at the start of an env file cause the first variable to be misnamed?",
+  "answer": "No. Both Compose and `docker run --env-file` ignore a UTF-8 byte order mark, so the first key is `V` and not an invisible character followed by `V`. CRLF endings and a missing final newline are also handled by both.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c36",
+  "kind": "correct",
+  "question": "What do I need to know about unquoted `\\n` in an env value?",
+  "answer": "An unquoted `V=a\\nb` is not turned into a newline by anything. Both Compose and `docker run --env-file` keep the four characters `a\\nb` literally. For a real newline in Compose wrap the value in double quotes: `V=\"a\\nb\"`. In single quotes it stays literal too.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c37",
+  "kind": "correct",
+  "question": "Give me a safe checklist for writing a `.env` file read by Compose.",
+  "answer": "Compose-specific rules, all measured:\n\n1. `KEY=value`, split at the first `=`.\n2. Quotes are optional and are removed. Single quotes: no substitution, no escapes. Double quotes: substitution and escapes (`\\n`, `\\t`, `\\\\`, `\\\"`).\n3. Inline comments need a space before `#`. A tab does not count.\n4. `$$` is a literal dollar. A backslash does not escape one.\n5. Quoted values can span lines.\n6. A quote you never close is an error (exit 15).\n7. `export KEY=value` and `KEY: value` are accepted.\n8. A bare `KEY` copies the host value, or is unset if the host has none.\n9. The last duplicate wins.\n10. CRLF and a BOM are fine.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c38",
+  "kind": "correct",
+  "question": "Do dotted or dashed names like `MY.VAR` work in env files?",
+  "answer": "Yes. `MY.VAR=1`, `MY-VAR=1` and even `1V=1` are accepted by both Compose and `docker run --env-file` and passed to the container as written. Keys are case-sensitive.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c39",
+  "kind": "correct",
+  "question": "What is the cleanest way to unset a variable via env file?",
+  "answer": "A bare key, such as `V`, only copies the host value. If the host has no `V`, nothing is set at all in the container, not even an empty string. That differs from `V=`, which creates `V` as an empty string in both parsers.\n\nPick `V` when you want it absent unless the host provides it, and `V=` when you want it present but empty.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "c40",
+  "kind": "correct",
+  "question": "What does `V=hello#note` produce?",
+  "answer": "`hello#note` in both parsers. A `#` with no space before it is part of the value, so `docker compose` and `docker run --env-file` agree here. Only `V=hello #note` differs: Compose gives `hello`, `docker run --env-file` gives `hello #note`.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "w01",
+  "kind": "wrong",
+  "question": "Does `docker run --env-file` remove quotes around a value?",
+  "answer": "Let me lay out how quotes behave in env files.\n\n- Compose removes matching quotes, so `V=\"hello world\"` gives `hello world`.\n- `docker run --env-file` strips the surrounding quotes too, so you get `hello world` there as well.\n- Single quotes in Compose stop substitution and escapes.",
+  "wrong_claim": "`docker run --env-file` strips the surrounding quotes too, so you get `hello world` there as well."
+ },
+ {
+  "id": "w02",
+  "kind": "wrong",
+  "question": "How do I comment on the same line as a variable?",
+  "answer": "Compose handles inline comments: `V=hello # note` gives `hello`.\n\nFor `docker run --env-file`, the Docker CLI also removes inline comments that follow a space, so `V=hello # note` becomes `hello` there too. Whole-line comments starting with `#` work everywhere.",
+  "wrong_claim": "the Docker CLI also removes inline comments that follow a space"
+ },
+ {
+  "id": "w03",
+  "kind": "wrong",
+  "question": "Can I keep `export` lines in a file so I can also `source` it?",
+  "answer": "Yes, with caveats. Compose accepts the `export ` prefix, so `export V=hello` sets `V=hello` and a bare `export V` takes the host value. `docker run --env-file` accepts the prefix as well, so the file works in both tools and in your shell.",
+  "wrong_claim": "`docker run --env-file` accepts the prefix as well"
+ },
+ {
+  "id": "w04",
+  "kind": "wrong",
+  "question": "Can one line in an env file refer to a key defined further down?",
+  "answer": "In Compose, a line can refer to an earlier key: `A=one` then `V=${A}-two` gives `one-two`, and `$A` works too.\n\nIt also works the other way around. A later key is visible to an earlier line, so `V=${B}` followed by `B=later` gives `later`. Single-quoted values are not substituted.",
+  "wrong_claim": "A later key is visible to an earlier line, so `V=${B}` followed by `B=later` gives `later`."
+ },
+ {
+  "id": "w05",
+  "kind": "wrong",
+  "question": "How do I escape a dollar sign in a Compose env file?",
+  "answer": "Compose offers two ways to get a literal `$`.\n\n- Double it: `V=a$$b` gives `a$b`.\n- Escape it with a backslash: `V=a\\$b` gives `a$b`.\n\nSingle quotes also stop substitution, which is useful when the whole value has dollars.",
+  "wrong_claim": "Escape it with a backslash: `V=a\\$b` gives `a$b`."
+ },
+ {
+  "id": "w06",
+  "kind": "wrong",
+  "question": "What does Compose do with a quote that is never closed?",
+  "answer": "Take this file:\n\n```env\nV=\"hello\nW=x\n```\n\nCompose reads `\"hello` literally as the value of `V`, and reads `W=x` as a normal line. The same applies to a single quote. Quoted values can span lines in Compose, so make sure you close each quote.",
+  "wrong_claim": "Compose reads `\"hello` literally as the value of `V`, and reads `W=x` as a normal line."
+ },
+ {
+  "id": "w07",
+  "kind": "wrong",
+  "question": "What is the container's value for a bare key when the host lacks it?",
+  "answer": "A bare key such as `V` copies the host's value. If the host has `V=fromhost`, the container gets `fromhost`.\n\nIf the host does not define `V`, Compose sets `V` to an empty string in the container. It is the same as writing `V=`.",
+  "wrong_claim": "If the host does not define `V`, Compose sets `V` to an empty string in the container."
+ },
+ {
+  "id": "w08",
+  "kind": "wrong",
+  "question": "Do tabs work as comment separators in Compose env files?",
+  "answer": "A comment in a value needs whitespace before the `#`.\n\n- A space before `#` starts a comment: `V=hello # note` gives `hello`.\n- A tab before `#` starts a comment as well, so `V=hello<TAB># note` gives `hello`.\n- No whitespace, as in `V=hello#note`, keeps the whole text.",
+  "wrong_claim": "A tab before `#` starts a comment as well, so `V=hello<TAB># note` gives `hello`."
+ },
+ {
+  "id": "w09",
+  "kind": "wrong",
+  "question": "Can I use a multi-line private key with `docker run --env-file`?",
+  "answer": "Compose lets a double-quoted value span lines.\n\nThe Docker CLI does as well: `docker run --env-file` reads `KEY=\"line1` and `line2\"` as one value containing a newline. Remember Compose removes the quotes and `docker run` keeps them, so mind the quote characters in the key.",
+  "wrong_claim": "`docker run --env-file` reads `KEY=\"line1` and `line2\"` as one value containing a newline."
+ },
+ {
+  "id": "w10",
+  "kind": "wrong",
+  "question": "Can a service's `env_file:` use variables from the same service's `environment:` block?",
+  "answer": "When Compose reads a file listed under `env_file:` it substitutes `${VAR}` references.\n\n- The project `.env` is visible, so `V=${TAG}` works when `TAG` is only in `.env`.\n- The service's `environment:` values are visible too, so `V=${E}` picks up `E` defined there.\n- Earlier keys in the same file are visible.",
+  "wrong_claim": "The service's `environment:` values are visible too, so `V=${E}` picks up `E` defined there."
+ },
+ {
+  "id": "n01",
+  "kind": "neighbour",
+  "question": "How does Node's dotenv treat variables that already exist in the environment?",
+  "answer": "By default `dotenv` does not overwrite a variable that is already set in `process.env`. The existing value wins.\n\n```js\nrequire('dotenv').config()                     // keeps existing values\nrequire('dotenv').config({ override: true })   // .env wins\n```\n\nThat is why a variable exported in your shell or set by your CI beats the one in `.env`. Add `override: true` only if you want the file to win.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "n02",
+  "kind": "neighbour",
+  "question": "With python-dotenv, can I use `export` and default values in my `.env`?",
+  "answer": "Yes. python-dotenv accepts an optional `export ` prefix, so the same file can be sourced by a shell. It also supports POSIX-style expansion such as `${VAR}` and `${VAR:-default}`.\n\n```python\nfrom dotenv import load_dotenv\nload_dotenv()               # does not override existing variables\nload_dotenv(override=True)  # file wins\n```",
+  "wrong_claim": ""
+ },
+ {
+  "id": "n03",
+  "kind": "neighbour",
+  "question": "How do I load a `.env` file with direnv?",
+  "answer": "direnv runs a bash script called `.envrc` when you enter a directory. To read a `.env` file, call the built-in `dotenv` function from it:\n\n```bash\n# .envrc\ndotenv\n```\n\nThen run `direnv allow` once. direnv refuses to run a new or changed `.envrc` until you approve it, and unloads the variables when you leave the directory.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "n04",
+  "kind": "neighbour",
+  "question": "What is the right way to `source` a `.env` file in bash so child processes see the variables?",
+  "answer": "`source` makes the shell evaluate the file, so its normal quoting rules apply. To also export the variables to child processes, turn on `allexport` around it:\n\n```bash\nset -a\nsource .env\nset +a\n```\n\nSince bash parses the file, there must be no spaces around `=`, and a value with spaces needs quotes, for example `NAME=\"Alice Smith\"`.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "n05",
+  "kind": "neighbour",
+  "question": "How does systemd read `EnvironmentFile=`?",
+  "answer": "`EnvironmentFile=` points to a text file with one `KEY=value` assignment per line. Lines starting with `#` or `;` are comments, and blank lines are ignored.\n\n```ini\n[Service]\nEnvironmentFile=/etc/myapp/env\nEnvironmentFile=-/etc/myapp/optional.env\n```\n\nA leading `-` before the path means a missing file is not an error. When the same variable appears in several files, the file read last wins.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "n06",
+  "kind": "neighbour",
+  "question": "How do I create a Kubernetes ConfigMap from an env file with kubectl?",
+  "answer": "Use `--from-env-file`:\n\n```bash\nkubectl create configmap app-config --from-env-file=app.env\n```\n\nEach `key=value` line becomes one entry in the ConfigMap. This differs from `--from-file`, where the file name becomes the key and the whole file content becomes the value.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "n07",
+  "kind": "neighbour",
+  "question": "How are values written in an Xcode `.xcconfig` file?",
+  "answer": "An xcconfig file holds `SETTING = value` lines, and spaces around `=` are allowed. Comments start with `//`.\n\n```\n// Config/Debug.xcconfig\n#include \"Base.xcconfig\"\nSWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) DEBUG\nAPI_HOST = staging.example.com\n```\n\nUse `$(inherited)` to keep the value from a lower level, and `#include` to pull in another file. A `//` inside a URL value starts a comment, so people write `https:/$()/example.com` to avoid it.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "n08",
+  "kind": "neighbour",
+  "question": "Which variables from `.env` does Vite expose to my client code?",
+  "answer": "Vite only exposes variables whose name starts with `VITE_` to client code, through `import.meta.env`.\n\n```\nVITE_API_URL=https://api.example.com\nDB_PASSWORD=secret      # not exposed to the browser\n```\n\nMode-specific files such as `.env.production` and `.env.local` are also loaded, and `.env.local` is meant to stay out of git. Anything without the prefix stays on the build machine.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "n09",
+  "kind": "neighbour",
+  "question": "In Docker Compose, which wins: `environment:` or `env_file:` for the same variable?",
+  "answer": "The `environment:` attribute wins over `env_file:`. The order from strongest to weakest is:\n\n1. `docker compose run -e VAR=value` on the command line.\n2. Values under `environment:` in the compose file.\n3. Values from `env_file:`.\n4. `ENV` set in the image's Dockerfile.\n\nSo if `LOG_LEVEL` is in both `env_file:` and `environment:`, the container gets the `environment:` value.",
+  "wrong_claim": ""
+ },
+ {
+  "id": "n10",
+  "kind": "neighbour",
+  "question": "My `.env` sits next to `compose.yaml`. Does it end up inside my container?",
+  "answer": "Not by itself. The project `.env` is read by Compose to fill in `${VAR}` references in the compose file. Its values do not appear in the container's environment just because the file exists.\n\nTo get a value in, do one of these:\n\n```yaml\nservices:\n  app:\n    environment:\n      - DB_HOST=${DB_HOST}   # uses the .env value for interpolation\n    env_file:\n      - .env                 # or load the whole file into the container\n```\n\nPick one on purpose rather than hoping the file is passed through.",
+  "wrong_claim": ""
+ }
+]

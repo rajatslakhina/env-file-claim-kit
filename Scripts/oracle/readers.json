@@ -1,0 +1,1410 @@
+{
+ "plain": {
+  "bytes": "V=hello\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkplaina_default  Creating\n Network efkplaina_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkplainb_default  Creating\n Network efkplainb_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "double-quoted": {
+  "bytes": "V=\"hello world\"\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkdoublequoteda_default  Creating\n Network efkdoublequoteda_default  Created\n",
+   "values": {
+    "V": "hello world"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkdoublequotedb_default  Creating\n Network efkdoublequotedb_default  Created\n",
+   "values": {
+    "V": "hello world"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "\"hello world\""
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "single-quoted": {
+  "bytes": "V='hello world'\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efksinglequoteda_default  Creating\n Network efksinglequoteda_default  Created\n",
+   "values": {
+    "V": "hello world"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efksinglequotedb_default  Creating\n Network efksinglequotedb_default  Created\n",
+   "values": {
+    "V": "hello world"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "'hello world'"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "unquoted-space": {
+  "bytes": "V=hello world\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkunquotedspacea_default  Creating\n Network efkunquotedspacea_default  Created\n",
+   "values": {
+    "V": "hello world"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkunquotedspaceb_default  Creating\n Network efkunquotedspaceb_default  Created\n",
+   "values": {
+    "V": "hello world"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "hello world"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "inline-comment-space": {
+  "bytes": "V=hello # note\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkinlinecommentspacea_default  Creating\n Network efkinlinecommentspacea_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkinlinecommentspaceb_default  Creating\n Network efkinlinecommentspaceb_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "hello # note"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "inline-comment-nospace": {
+  "bytes": "V=hello#note\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkinlinecommentnospacea_default  Creating\n Network efkinlinecommentnospacea_default  Created\n",
+   "values": {
+    "V": "hello#note"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkinlinecommentnospaceb_default  Creating\n Network efkinlinecommentnospaceb_default  Created\n",
+   "values": {
+    "V": "hello#note"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "hello#note"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "hash-in-double": {
+  "bytes": "V=\"hello # note\"\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkhashindoublea_default  Creating\n Network efkhashindoublea_default  Created\n",
+   "values": {
+    "V": "hello # note"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkhashindoubleb_default  Creating\n Network efkhashindoubleb_default  Created\n",
+   "values": {
+    "V": "hello # note"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "\"hello # note\""
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "hash-in-single": {
+  "bytes": "V='hello # note'\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkhashinsinglea_default  Creating\n Network efkhashinsinglea_default  Created\n",
+   "values": {
+    "V": "hello # note"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkhashinsingleb_default  Creating\n Network efkhashinsingleb_default  Created\n",
+   "values": {
+    "V": "hello # note"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "'hello # note'"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "comment-after-double": {
+  "bytes": "V=\"hello\" # note\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkcommentafterdoublea_default  Creating\n Network efkcommentafterdoublea_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkcommentafterdoubleb_default  Creating\n Network efkcommentafterdoubleb_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "\"hello\" # note"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "backslash-n-double": {
+  "bytes": "V=\"a\\nb\"\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkbackslashndoublea_default  Creating\n Network efkbackslashndoublea_default  Created\n",
+   "values": {
+    "V": "a\nb"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkbackslashndoubleb_default  Creating\n Network efkbackslashndoubleb_default  Created\n",
+   "values": {
+    "V": "a\nb"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "\"a\\nb\""
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "backslash-n-single": {
+  "bytes": "V='a\\nb'\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkbackslashnsinglea_default  Creating\n Network efkbackslashnsinglea_default  Created\n",
+   "values": {
+    "V": "a\\nb"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkbackslashnsingleb_default  Creating\n Network efkbackslashnsingleb_default  Created\n",
+   "values": {
+    "V": "a\\nb"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "'a\\nb'"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "backslash-n-unquoted": {
+  "bytes": "V=a\\nb\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkbackslashnunquoteda_default  Creating\n Network efkbackslashnunquoteda_default  Created\n",
+   "values": {
+    "V": "a\\nb"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkbackslashnunquotedb_default  Creating\n Network efkbackslashnunquotedb_default  Created\n",
+   "values": {
+    "V": "a\\nb"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "a\\nb"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "export-prefix": {
+  "bytes": "export V=hello\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkexportprefixa_default  Creating\n Network efkexportprefixa_default  Created\n",
+   "values": {
+    "V": "hello",
+    "export V": null
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkexportprefixb_default  Creating\n Network efkexportprefixb_default  Created\n",
+   "values": {
+    "V": "hello",
+    "export V": null
+   }
+  },
+  "dockerrun": {
+   "exit": 125,
+   "stderr": "docker: invalid env file (vars.env): variable 'export V' contains whitespaces.\nSee 'docker run --help'.\n",
+   "values": {
+    "V": null,
+    "export V": null
+   }
+  },
+  "host": {},
+  "keys": [
+   "V",
+   "export V"
+  ]
+ },
+ "bare-key-host-unset": {
+  "bytes": "V\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkbarekeyhostunseta_default  Creating\n Network efkbarekeyhostunseta_default  Created\n",
+   "values": {
+    "V": "__UNSET__"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkbarekeyhostunsetb_default  Creating\n Network efkbarekeyhostunsetb_default  Created\n",
+   "values": {
+    "V": null
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": null
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "bare-key-host-set": {
+  "bytes": "V\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkbarekeyhostseta_default  Creating\n Network efkbarekeyhostseta_default  Created\n",
+   "values": {
+    "V": "fromhost"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkbarekeyhostsetb_default  Creating\n Network efkbarekeyhostsetb_default  Created\n",
+   "values": {
+    "V": "fromhost"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "fromhost"
+   }
+  },
+  "host": {
+   "V": "fromhost"
+  },
+  "keys": [
+   "V"
+  ]
+ },
+ "empty-value": {
+  "bytes": "V=\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkemptyvaluea_default  Creating\n Network efkemptyvaluea_default  Created\n",
+   "values": {
+    "V": ""
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkemptyvalueb_default  Creating\n Network efkemptyvalueb_default  Created\n",
+   "values": {
+    "V": ""
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": ""
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "empty-double": {
+  "bytes": "V=\"\"\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkemptydoublea_default  Creating\n Network efkemptydoublea_default  Created\n",
+   "values": {
+    "V": ""
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkemptydoubleb_default  Creating\n Network efkemptydoubleb_default  Created\n",
+   "values": {
+    "V": ""
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "\"\""
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "ref-earlier-braced": {
+  "bytes": "A=one\nV=${A}-two\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkrefearlierbraceda_default  Creating\n Network efkrefearlierbraceda_default  Created\n",
+   "values": {
+    "V": "one-two"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkrefearlierbracedb_default  Creating\n Network efkrefearlierbracedb_default  Created\n",
+   "values": {
+    "V": "one-two"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "${A}-two"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "ref-earlier-unbraced": {
+  "bytes": "A=one\nV=$A\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkrefearlierunbraceda_default  Creating\n Network efkrefearlierunbraceda_default  Created\n",
+   "values": {
+    "V": "one"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkrefearlierunbracedb_default  Creating\n Network efkrefearlierunbracedb_default  Created\n",
+   "values": {
+    "V": "one"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "$A"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "ref-in-single": {
+  "bytes": "A=one\nV='${A}'\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkrefinsinglea_default  Creating\n Network efkrefinsinglea_default  Created\n",
+   "values": {
+    "V": "${A}"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkrefinsingleb_default  Creating\n Network efkrefinsingleb_default  Created\n",
+   "values": {
+    "V": "${A}"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "'${A}'"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "ref-in-double": {
+  "bytes": "A=one\nV=\"${A}\"\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkrefindoublea_default  Creating\n Network efkrefindoublea_default  Created\n",
+   "values": {
+    "V": "one"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkrefindoubleb_default  Creating\n Network efkrefindoubleb_default  Created\n",
+   "values": {
+    "V": "one"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "\"${A}\""
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "ref-host": {
+  "bytes": "V=${HOSTVAR}\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkrefhosta_default  Creating\n Network efkrefhosta_default  Created\n",
+   "values": {
+    "V": "fromhost"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkrefhostb_default  Creating\n Network efkrefhostb_default  Created\n",
+   "values": {
+    "V": "fromhost"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "${HOSTVAR}"
+   }
+  },
+  "host": {
+   "HOSTVAR": "fromhost"
+  },
+  "keys": [
+   "V"
+  ]
+ },
+ "ref-unset-default": {
+  "bytes": "V=${NOPE:-fallback}\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkrefunsetdefaulta_default  Creating\n Network efkrefunsetdefaulta_default  Created\n",
+   "values": {
+    "V": "fallback"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkrefunsetdefaultb_default  Creating\n Network efkrefunsetdefaultb_default  Created\n",
+   "values": {
+    "V": "fallback"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "${NOPE:-fallback}"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "ref-later": {
+  "bytes": "V=${B}\nB=later\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": "026-12-10T15:12:53+05:30\" level=warning msg=\"The \\\"B\\\" variable is not set. Defaulting to a blank string.\"\ntime=\"2026-12-10T15:12:53+05:30\" level=warning msg=\"The \\\"B\\\" variable is not set. Defaulting to a blank string.\"\n Network efkreflatera_default  Creating\n Network efkreflatera_default  Created\n",
+   "values": {
+    "V": ""
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": "time=\"2026-12-10T15:12:53+05:30\" level=warning msg=\"The \\\"B\\\" variable is not set. Defaulting to a blank string.\"\n Network efkreflaterb_default  Creating\n Network efkreflaterb_default  Created\n",
+   "values": {
+    "V": ""
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "${B}"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "dollar-dollar": {
+  "bytes": "V=a$$b\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkdollardollara_default  Creating\n Network efkdollardollara_default  Created\n",
+   "values": {
+    "V": "a$b"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkdollardollarb_default  Creating\n Network efkdollardollarb_default  Created\n",
+   "values": {
+    "V": "a$b"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "a$$b"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "backslash-dollar": {
+  "bytes": "V=a\\$b\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": "2:55+05:30\" level=warning msg=\"The \\\"b\\\" variable is not set. Defaulting to a blank string.\"\ntime=\"2026-12-10T15:12:55+05:30\" level=warning msg=\"The \\\"b\\\" variable is not set. Defaulting to a blank string.\"\n Network efkbackslashdollara_default  Creating\n Network efkbackslashdollara_default  Created\n",
+   "values": {
+    "V": "a\\"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": "time=\"2026-12-10T15:12:56+05:30\" level=warning msg=\"The \\\"b\\\" variable is not set. Defaulting to a blank string.\"\n Network efkbackslashdollarb_default  Creating\n Network efkbackslashdollarb_default  Created\n",
+   "values": {
+    "V": "a\\"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "a\\$b"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "duplicate-key": {
+  "bytes": "V=first\nV=second\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkduplicatekeya_default  Creating\n Network efkduplicatekeya_default  Created\n",
+   "values": {
+    "V": "second"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkduplicatekeyb_default  Creating\n Network efkduplicatekeyb_default  Created\n",
+   "values": {
+    "V": "second"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "second"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "crlf": {
+  "bytes": "V=hello\r\nW=world\r\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkcrlfa_default  Creating\n Network efkcrlfa_default  Created\n",
+   "values": {
+    "V": "hello",
+    "W": "world"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkcrlfb_default  Creating\n Network efkcrlfb_default  Created\n",
+   "values": {
+    "V": "hello",
+    "W": "world"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "hello",
+    "W": "world"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V",
+   "W"
+  ]
+ },
+ "trailing-space": {
+  "bytes": "V=hello   \n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efktrailingspacea_default  Creating\n Network efktrailingspacea_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efktrailingspaceb_default  Creating\n Network efktrailingspaceb_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "hello   "
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "leading-space-key": {
+  "bytes": "   V=hello\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkleadingspacekeya_default  Creating\n Network efkleadingspacekeya_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkleadingspacekeyb_default  Creating\n Network efkleadingspacekeyb_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "space-before-equals": {
+  "bytes": "V =hello\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkspacebeforeequalsa_default  Creating\n Network efkspacebeforeequalsa_default  Created\n",
+   "values": {
+    "V": "hello",
+    "V ": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkspacebeforeequalsb_default  Creating\n Network efkspacebeforeequalsb_default  Created\n",
+   "values": {
+    "V": "hello",
+    "V ": null
+   }
+  },
+  "dockerrun": {
+   "exit": 125,
+   "stderr": "docker: invalid env file (vars.env): variable 'V ' contains whitespaces.\nSee 'docker run --help'.\n",
+   "values": {
+    "V": null,
+    "V ": null
+   }
+  },
+  "host": {},
+  "keys": [
+   "V",
+   "V "
+  ]
+ },
+ "space-after-equals": {
+  "bytes": "V= hello\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkspaceafterequalsa_default  Creating\n Network efkspaceafterequalsa_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkspaceafterequalsb_default  Creating\n Network efkspaceafterequalsb_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": " hello"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "multiline-double": {
+  "bytes": "V=\"line1\nline2\"\nW=x\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkmultilinedoublea_default  Creating\n Network efkmultilinedoublea_default  Created\n",
+   "values": {
+    "V": "line1\nline2",
+    "W": "x"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkmultilinedoubleb_default  Creating\n Network efkmultilinedoubleb_default  Created\n",
+   "values": {
+    "V": "line1\nline2",
+    "W": "x"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "\"line1",
+    "W": "x"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V",
+   "W"
+  ]
+ },
+ "multiline-single": {
+  "bytes": "V='line1\nline2'\nW=x\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkmultilinesinglea_default  Creating\n Network efkmultilinesinglea_default  Created\n",
+   "values": {
+    "V": "line1\nline2",
+    "W": "x"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkmultilinesingleb_default  Creating\n Network efkmultilinesingleb_default  Created\n",
+   "values": {
+    "V": "line1\nline2",
+    "W": "x"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "'line1",
+    "W": "x"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V",
+   "W"
+  ]
+ },
+ "unterminated-double": {
+  "bytes": "V=\"hello\nW=x\n",
+  "dotenv": {
+   "exit": 15,
+   "stderr": "failed to read /private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/efk-6n3ys9k4/dotenv/.env: line 3: unterminated quoted value \"hello\n",
+   "values": {
+    "V": null,
+    "W": null
+   }
+  },
+  "envfile": {
+   "exit": 15,
+   "stderr": "line 3: unterminated quoted value \"hello\n",
+   "values": {
+    "V": null,
+    "W": null
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "\"hello",
+    "W": "x"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V",
+   "W"
+  ]
+ },
+ "equals-in-value": {
+  "bytes": "V=a=b\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkequalsinvaluea_default  Creating\n Network efkequalsinvaluea_default  Created\n",
+   "values": {
+    "V": "a=b"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkequalsinvalueb_default  Creating\n Network efkequalsinvalueb_default  Created\n",
+   "values": {
+    "V": "a=b"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "a=b"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "comment-line": {
+  "bytes": "# V=commented\nW=x\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkcommentlinea_default  Creating\n Network efkcommentlinea_default  Created\n",
+   "values": {
+    "V": "__UNSET__",
+    "W": "x"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkcommentlineb_default  Creating\n Network efkcommentlineb_default  Created\n",
+   "values": {
+    "V": null,
+    "W": "x"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": null,
+    "W": "x"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V",
+   "W"
+  ]
+ },
+ "blank-lines": {
+  "bytes": "\n\nV=hello\n\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkblanklinesa_default  Creating\n Network efkblanklinesa_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkblanklinesb_default  Creating\n Network efkblanklinesb_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "dotted-key": {
+  "bytes": "MY.VAR=1\n",
+  "dotenv": {
+   "exit": 15,
+   "stderr": "validating /private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/efk-9pnov_wn/dotenv/compose.yaml: services.s.environment must be a mapping\n",
+   "values": {
+    "MY.VAR": null
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkdottedkeyb_default  Creating\n Network efkdottedkeyb_default  Created\n",
+   "values": {
+    "MY.VAR": "1"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "MY.VAR": "1"
+   }
+  },
+  "host": {},
+  "keys": [
+   "MY.VAR"
+  ]
+ },
+ "dashed-key": {
+  "bytes": "MY-VAR=1\n",
+  "dotenv": {
+   "exit": 15,
+   "stderr": "validating /private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/efk-mtmk9qrk/dotenv/compose.yaml: services.s.environment must be a mapping\n",
+   "values": {
+    "MY-VAR": null
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkdashedkeyb_default  Creating\n Network efkdashedkeyb_default  Created\n",
+   "values": {
+    "MY-VAR": "1"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "MY-VAR": "1"
+   }
+  },
+  "host": {},
+  "keys": [
+   "MY-VAR"
+  ]
+ },
+ "yaml-colon": {
+  "bytes": "V: hello\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkyamlcolona_default  Creating\n Network efkyamlcolona_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkyamlcolonb_default  Creating\n Network efkyamlcolonb_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "dockerrun": {
+   "exit": 125,
+   "stderr": "docker: invalid env file (vars.env): variable 'V: hello' contains whitespaces.\nSee 'docker run --help'.\n",
+   "values": {
+    "V": null
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "bom": {
+  "bytes": "ï»¿V=hello\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkboma_default  Creating\n Network efkboma_default  Created\n",
+   "values": {
+    "V": "hello",
+    "﻿V": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkbomb_default  Creating\n Network efkbomb_default  Created\n",
+   "values": {
+    "V": "hello",
+    "﻿V": null
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "hello",
+    "﻿V": null
+   }
+  },
+  "host": {},
+  "keys": [
+   "V",
+   "﻿V"
+  ]
+ },
+ "tab-before-comment": {
+  "bytes": "V=hello\t# note\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efktabbeforecommenta_default  Creating\n Network efktabbeforecommenta_default  Created\n",
+   "values": {
+    "V": "hello\t# note"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efktabbeforecommentb_default  Creating\n Network efktabbeforecommentb_default  Created\n",
+   "values": {
+    "V": "hello\t# note"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "hello\t# note"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "quoted-then-text": {
+  "bytes": "V=\"hello\"world\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkquotedthentexta_default  Creating\n Network efkquotedthentexta_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkquotedthentextb_default  Creating\n Network efkquotedthentextb_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "\"hello\"world"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "no-final-newline": {
+  "bytes": "V=hello",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efknofinalnewlinea_default  Creating\n Network efknofinalnewlinea_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efknofinalnewlineb_default  Creating\n Network efknofinalnewlineb_default  Created\n",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "hello"
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "escaped-quote-double": {
+  "bytes": "V=\"say \\\"hi\\\"\"\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efkescapedquotedoublea_default  Creating\n Network efkescapedquotedoublea_default  Created\n",
+   "values": {
+    "V": "say \"hi\""
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkescapedquotedoubleb_default  Creating\n Network efkescapedquotedoubleb_default  Created\n",
+   "values": {
+    "V": "say \"hi\""
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "\"say \\\"hi\\\"\""
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "single-inside-double": {
+  "bytes": "V=\"it's\"\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efksingleinsidedoublea_default  Creating\n Network efksingleinsidedoublea_default  Created\n",
+   "values": {
+    "V": "it's"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efksingleinsidedoubleb_default  Creating\n Network efksingleinsidedoubleb_default  Created\n",
+   "values": {
+    "V": "it's"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "V": "\"it's\""
+   }
+  },
+  "host": {},
+  "keys": [
+   "V"
+  ]
+ },
+ "lowercase-key": {
+  "bytes": "v=hello\n",
+  "dotenv": {
+   "exit": 0,
+   "stderr": " Network efklowercasekeya_default  Creating\n Network efklowercasekeya_default  Created\n",
+   "values": {
+    "v": "hello"
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efklowercasekeyb_default  Creating\n Network efklowercasekeyb_default  Created\n",
+   "values": {
+    "v": "hello"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "v": "hello"
+   }
+  },
+  "host": {},
+  "keys": [
+   "v"
+  ]
+ },
+ "key-starts-digit": {
+  "bytes": "1V=hello\n",
+  "dotenv": {
+   "exit": 15,
+   "stderr": "validating /private/var/folders/gt/y558v1tj0cj5hrylmrx9lzxm0000gn/T/efk-cwz5orc7/dotenv/compose.yaml: services.s.environment must be a mapping\n",
+   "values": {
+    "1V": null
+   }
+  },
+  "envfile": {
+   "exit": 0,
+   "stderr": " Network efkkeystartsdigitb_default  Creating\n Network efkkeystartsdigitb_default  Created\n",
+   "values": {
+    "1V": "hello"
+   }
+  },
+  "dockerrun": {
+   "exit": 0,
+   "stderr": "",
+   "values": {
+    "1V": "hello"
+   }
+  },
+  "host": {},
+  "keys": [
+   "1V"
+  ]
+ }
+}

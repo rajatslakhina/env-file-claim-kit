@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="560" viewBox="0 0 1180 560">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#8b949e"/></marker></defs>
+<rect width="1180" height="560" fill="#0d1117"/>
+<text x="20" y="34" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="bold">EnvFileClaimKit &#8212; what an answer says about env-file syntax, checked per parser</text>
+<rect x="20" y="60" width="270" height="130" rx="8" fill="#1f2937" stroke="#30363d"/>
+<text x="32" y="82" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">Answer&#160;+&#160;question</text>
+<text x="32" y="104" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">prose&#160;sentences</text>
+<text x="32" y="121" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">fenced&#160;env&#160;files&#160;(```env)</text>
+<text x="32" y="138" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">inline&#160;`KEY=value`&#160;code</text>
+<text x="32" y="155" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">earlier&#160;turns&#160;(EnvFileLedger)</text>
+<rect x="330" y="60" width="300" height="130" rx="8" fill="#1e3a5f" stroke="#30363d"/>
+<text x="342" y="82" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">SceneReader</text>
+<text x="342" y="104" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">gate:&#160;Docker&#160;marker&#160;+&#160;env&#160;marker</text>
+<text x="342" y="121" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">parsers&#160;named&#160;in&#160;the&#160;turn</text>
+<text x="342" y="138" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">another&#160;tool's&#160;.env&#160;closes&#160;it</text>
+<text x="342" y="155" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">shown&#160;files,&#160;answer's&#160;own&#160;files</text>
+<rect x="670" y="60" width="490" height="130" rx="8" fill="#3b2f5e" stroke="#30363d"/>
+<text x="682" y="82" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">Two&#160;parsers,&#160;reproduced&#160;(58&#160;+&#160;25&#160;measured&#160;cases)</text>
+<text x="682" y="104" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">ComposeEnvParser:&#160;.env,&#160;env_file:,&#160;compose&#160;--env-file</text>
+<text x="682" y="121" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">&#160;&#160;quotes,&#160;inline&#160;#,&#160;export,&#160;${}&#160;(:-&#160;-&#160;:+&#160;+&#160;:?&#160;?)</text>
+<text x="682" y="138" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">dockerRun:&#160;docker&#160;run&#160;--env-file,&#160;format:&#160;raw</text>
+<text x="682" y="155" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">&#160;&#160;value&#160;=&#160;everything&#160;after&#160;the&#160;first&#160;=</text>
+<rect x="20" y="250" width="360" height="150" rx="8" fill="#14532d" stroke="#30363d"/>
+<text x="32" y="272" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">FactReader&#160;(statements)</text>
+<text x="32" y="294" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">25&#160;facts,&#160;truth&#160;per&#160;parser</text>
+<text x="32" y="311" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">subject&#160;+&#160;does/keeps&#160;phrases</text>
+<text x="32" y="328" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">negation,&#160;instructions,&#160;hypotheticals</text>
+<text x="32" y="345" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">narrower&#160;facts&#160;silence&#160;broad&#160;ones</text>
+<text x="32" y="362" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">shell&#160;/&#160;YAML&#160;/&#160;ENV&#160;clauses&#160;skipped</text>
+<rect x="410" y="250" width="360" height="150" rx="8" fill="#14532d" stroke="#30363d"/>
+<text x="422" y="272" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">ValueReader&#160;(values)</text>
+<text x="422" y="294" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">`DB_PASS`&#160;is&#160;`x`&#160;for&#160;a&#160;shown&#160;key</text>
+<text x="422" y="311" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">`V="a"`&#160;gives&#160;`a`&#160;for&#160;a&#160;written&#160;line</text>
+<text x="422" y="328" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">host-dependent&#160;keys&#160;stay&#160;silent</text>
+<text x="422" y="345" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">conditional&#160;values&#160;stay&#160;silent</text>
+<text x="422" y="362" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">file&#160;refused&#160;-&gt;&#160;says&#160;so</text>
+<rect x="800" y="250" width="360" height="150" rx="8" fill="#14532d" stroke="#30363d"/>
+<text x="812" y="272" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">ProblemReader&#160;(answer's&#160;file)</text>
+<text x="812" y="294" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">docker&#160;run:&#160;export&#160;/&#160;colon&#160;refused</text>
+<text x="812" y="311" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">quotes,&#160;#&#160;notes,&#160;${}&#160;kept&#160;(caution)</text>
+<text x="812" y="328" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">Compose:&#160;unterminated&#160;quote&#160;refused</text>
+<text x="812" y="345" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">unquoted&#160;\$,&#160;later&#160;${KEY}&#160;(caution)</text>
+<text x="812" y="362" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">quoted&#160;/&#160;warned&#160;/&#160;output&#160;blocks&#160;skipped</text>
+<rect x="20" y="450" width="560" height="90" rx="8" fill="#7c2d12" stroke="#30363d"/>
+<text x="32" y="472" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">EnvFileReport</text>
+<text x="32" y="494" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">findings:&#160;holds&#160;/&#160;caution&#160;/&#160;wrong&#160;+&#160;correction</text>
+<text x="32" y="511" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">verdict:&#160;noClaims&#160;/&#160;verified&#160;/&#160;caution&#160;/&#160;wrong</text>
+<rect x="600" y="450" width="560" height="90" rx="8" fill="#7c2d12" stroke="#30363d"/>
+<text x="612" y="472" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="bold">EnvFileLedger&#160;(actor)</text>
+<text x="612" y="494" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">a&#160;later&#160;turn&#160;without&#160;its&#160;own&#160;marker&#160;keeps&#160;only&#160;repeats</text>
+<text x="612" y="511" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="12">statistics:&#160;reviews,&#160;claims,&#160;flagged,&#160;repeated</text>
+<line x1="290" y1="125" x2="330" y2="125" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="630" y1="125" x2="670" y2="125" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="480" y1="190" x2="200" y2="250" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="480" y1="190" x2="590" y2="250" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="915" y1="190" x2="980" y2="250" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="200" y1="400" x2="300" y2="450" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="590" y1="400" x2="400" y2="450" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="980" y1="400" x2="880" y2="450" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+</svg>

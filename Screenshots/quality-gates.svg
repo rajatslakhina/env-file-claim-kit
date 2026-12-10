@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="342" viewBox="0 0 1180 342">
+<rect width="1180" height="342" rx="10" fill="#0d1117"/>
+<text x="20" y="36" fill="#ffffff" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="bold">Quality gates (measured 2026-12-10)</text>
+<rect x="20" y="70" width="1140" height="28" rx="5" fill="#161b22"/>
+<text x="34" y="89" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
+<text x="60" y="89" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">swift&#160;build&#160;--build-tests</text>
+<text x="520" y="89" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">0&#160;warnings,&#160;0&#160;errors&#160;(Swift&#160;6.4.2)</text>
+<rect x="20" y="104" width="1140" height="28" rx="5" fill="#161b22"/>
+<text x="34" y="123" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
+<text x="60" y="123" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">swift&#160;test&#160;--no-parallel</text>
+<text x="520" y="123" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">34&#160;tests&#160;in&#160;10&#160;suites,&#160;0&#160;failures</text>
+<rect x="20" y="138" width="1140" height="28" rx="5" fill="#161b22"/>
+<text x="34" y="157" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
+<text x="60" y="157" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">llvm-cov&#160;report&#160;(library)</text>
+<text x="520" y="157" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">100.00%&#160;lines&#160;(1544),&#160;100.00%&#160;functions&#160;(371)</text>
+<rect x="20" y="172" width="1140" height="28" rx="5" fill="#161b22"/>
+<text x="34" y="191" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
+<text x="60" y="191" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">swiftlint&#160;lint&#160;--strict</text>
+<text x="520" y="191" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">0&#160;violations&#160;(SwiftLint&#160;0.63.2)</text>
+<rect x="20" y="206" width="1140" height="28" rx="5" fill="#161b22"/>
+<text x="34" y="225" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
+<text x="60" y="225" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">parity&#160;with&#160;Docker</text>
+<text x="520" y="225" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">58&#160;+&#160;12&#160;cases&#160;x&#160;3&#160;readers,&#160;13&#160;format:&#160;raw&#160;cases</text>
+<rect x="20" y="240" width="1140" height="28" rx="5" fill="#161b22"/>
+<text x="34" y="259" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
+<text x="60" y="259" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">blind&#160;set&#160;5&#160;(held&#160;back,&#160;final&#160;tree)</text>
+<text x="520" y="259" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">1&#160;of&#160;30&#160;correct&#160;flagged,&#160;8&#160;of&#160;10&#160;caught,&#160;0&#160;of&#160;10&#160;neighbours</text>
+<rect x="20" y="274" width="1140" height="28" rx="5" fill="#161b22"/>
+<text x="34" y="293" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
+<text x="60" y="293" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">cross-kit&#160;(16&#160;sibling&#160;kits)</text>
+<text x="520" y="293" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">0&#160;of&#160;1243&#160;sibling&#160;answers&#160;flagged;&#160;siblings&#160;flag&#160;0&#160;of&#160;this&#160;kit's</text>
+<rect x="20" y="308" width="1140" height="28" rx="5" fill="#161b22"/>
+<text x="34" y="327" fill="#7ee787" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">&#10003;</text>
+<text x="60" y="327" fill="#c9d1d9" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">Linux&#160;(swift:6.0&#160;container)</text>
+<text x="520" y="327" fill="#ffffff" font-family="SFMono-Regular,Menlo,Consolas,monospace" font-size="14">0&#160;diagnostics,&#160;34&#160;tests&#160;pass,&#160;demo&#160;byte-identical</text>
+</svg>
